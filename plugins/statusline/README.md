@@ -89,6 +89,28 @@ The `***` is fixed width, so it does not reveal the length of the
 local part, and a single-character local part is masked whole
 (`📧 ***@example.com`). Any unrecognised value falls back to `masked`.
 
+## Subagent rows
+
+The plugin also ships a hooks module (`hooks/subagent-rows.ts`) that
+redraws each row of the subagent list. It replaces the deprecated
+`subagentStatusLine` setting and needs no configuration: enabling the
+plugin is enough.
+
+```text
+🤖 researcher  ⏱️ 2m5s  🧠 12.3k
+```
+
+| Segment | Colour |
+|---|---|
+| `🤖 <name>` | Agent name, falling back to its type |
+| `⏱️ <elapsed>` | Green under 1 min, yellow under 3 min, red after |
+| `🧠 <tokens>` | Green under 10k, yellow under 50k, red after |
+
+Rows of agents that are not running are hidden. If your settings still
+set `subagentStatusLine`, remove it to silence the deprecation warning.
+
+Run the module's tests with `claude plugin test plugins/statusline`.
+
 ## Dependencies
 
 - `bash`
