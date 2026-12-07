@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/key/key-plugin-cc/compare/statusline-v0.3.0...statusline-v0.4.0) (2026-12-07)
+
+
+### Features
+
+* **statusline:** サブエージェント行を mod で描画する ([#61](https://github.com/key/key-plugin-cc/issues/61)) ([6af9f3a](https://github.com/key/key-plugin-cc/commit/6af9f3a5acb97343e62d92db61b76255f2ac0cfc))
+
 ## [0.3.0](https://github.com/key/key-plugin-cc/compare/statusline-v0.2.0...statusline-v0.3.0) (2026-08-26)
 
 
