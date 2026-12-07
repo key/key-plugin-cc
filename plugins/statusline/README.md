@@ -97,14 +97,18 @@ redraws each row of the subagent list. It replaces the deprecated
 plugin is enough.
 
 ```text
-🤖 researcher  ⏱️ 2m5s  🧠 12.3k
+🤖 researcher (Explore)  ● running  🧩 haiku-5-5  ⏱️ 2m5s  🧠 50k 25%
+   📝 find the config loader
 ```
 
-| Segment | Colour |
+| Segment | Content |
 |---|---|
-| `🤖 <name>` | Agent name, falling back to its type |
+| `🤖 <name> (<type>)` | Agent name and type; the type alone when it has no name |
+| `● <status>` | `running` (green), `waiting` (yellow), `idle` / `pending` (dim) |
+| `🧩 <model>` | Model id without the `claude-` prefix; omitted when unknown |
 | `⏱️ <elapsed>` | Green under 1 min, yellow under 3 min, red after |
-| `🧠 <tokens>` | Green under 10k, yellow under 50k, red after |
+| `🧠 <tokens> <pct>%` | Context window usage: green under 50%, yellow under 80%, red after. Without a known window, tokens only (green under 10k, yellow under 50k, red after) |
+| `📝 <task>` | The task description given when the agent was spawned (second line) |
 
 Rows of agents that are not running are hidden. If your settings still
 set `subagentStatusLine`, remove it to silence the deprecation warning.
