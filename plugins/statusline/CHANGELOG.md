@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/key/key-plugin-cc/compare/statusline-v0.4.0...statusline-v0.5.0) (2026-12-07)
+
+
+### Features
+
+* **statusline:** サブエージェント行に種類・状態・モデル・コンテキスト使用率・タスク説明を出す ([#63](https://github.com/key/key-plugin-cc/issues/63)) ([5a5e9e1](https://github.com/key/key-plugin-cc/commit/5a5e9e10138b90a6edeb47cf2e2e79f3e3550275))
+
 ## [0.4.0](https://github.com/key/key-plugin-cc/compare/statusline-v0.3.0...statusline-v0.4.0) (2026-12-07)
 
 
