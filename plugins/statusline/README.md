@@ -54,7 +54,7 @@ appears at the bottom of the session.
 | `🏠 user@host:dir` | `whoami` + `hostname -s` + last two `cwd` segments |
 | `🌿 <branch>` | `git -C <cwd> branch --show-current`; omitted outside a repo |
 | `🌳 <worktree>` | Directory name of a linked git worktree; omitted in the main worktree |
-| `📧 <account>` | `oauthAccount.emailAddress` from `$CLAUDE_CONFIG_DIR/.claude.json` (falling back to `$HOME`); masked by default, omitted when no account is logged in |
+| `📧 <account>` | `oauthAccount.emailAddress` from `$CLAUDE_CONFIG_DIR/.claude.json` (falling back to `$HOME`); masked by default, omitted when no account is logged in, `?` when the file cannot be read |
 
 ## Line 2
 
@@ -87,7 +87,17 @@ Set `CLAUDE_STATUSLINE_ACCOUNT` to choose the form:
 
 The `***` is fixed width, so it does not reveal the length of the
 local part, and a single-character local part is masked whole
-(`📧 ***@example.com`). Any unrecognised value falls back to `masked`.
+(`📧 ***@example.com`).
+
+Two markers replace the address when it cannot be shown:
+
+| Marker | Meaning |
+|---|---|
+| `📧 ?` | `.claude.json` is missing, unreadable, or not valid JSON. Run `claude --debug` for the underlying error |
+| `📧 ?mode` | `CLAUDE_STATUSLINE_ACCOUNT` holds an unrecognised value. The address stays hidden until the value is fixed |
+
+A readable `.claude.json` with no logged-in account (an API-key login,
+for example) still drops the segment.
 
 ## Subagent rows
 

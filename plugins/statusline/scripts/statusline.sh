@@ -1,7 +1,8 @@
 #!/bin/bash
 # Claude Code statusline script
-# Reads JSON from stdin and displays:
-#   env | host | dir | branch | worktree | account | model | ctx | 5h | 7d
+# Reads the statusline JSON from stdin, plus the login account from
+# $CLAUDE_CONFIG_DIR/.claude.json, and displays:
+#   env | user@host:dir | branch | worktree | account | model | ctx | 5h | 7d
 
 if ! command -v jq >/dev/null 2>&1; then
   exit 0
@@ -25,12 +26,19 @@ short_dir=$(echo "$cwd" | awk -F'/' '{if(NF>=2) print $(NF-1)"/"$NF; else print 
 # Git branch
 branch=$(git -C "$cwd" branch --show-current 2>/dev/null)
 
-# Git worktree name (linked worktrees only; main worktree leaves this empty)
+# Git worktree directory name. A linked worktree has its own git dir while the
+# common dir stays with the main checkout, so the two differ there and match
+# everywhere else.
+# Not the default path format: from a subdirectory git reports the git dir as
+# absolute and the common dir as relative, so the main checkout would differ too.
 worktree=""
-git_dir=$(git -C "$cwd" rev-parse --absolute-git-dir 2>/dev/null)
-case "$git_dir" in
-  */worktrees/*) worktree=$(basename "$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null)") ;;
-esac
+dirs=$(git -C "$cwd" rev-parse --path-format=absolute --git-dir --git-common-dir 2>/dev/null)
+git_dir=${dirs%%$'\n'*}
+common_dir=${dirs#*$'\n'}
+if [ -n "$git_dir" ] && [ "$git_dir" != "$common_dir" ]; then
+  toplevel=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null)
+  if [ -n "$toplevel" ]; then worktree=$(basename "$toplevel"); fi
+fi
 
 # Model display name
 model=$(echo "$input" | jq -r '.model.display_name // empty')
@@ -50,9 +58,25 @@ host=$(hostname -s 2>/dev/null || hostname)
 #   masked (default) | full | domain | off
 account_mode="${CLAUDE_STATUSLINE_ACCOUNT:-masked}"
 account_raw=""
+account_marker=""
+case "$account_mode" in
+  masked|full|domain|off) ;;
+  # An unrecognized value is a typo in a knob that hides an address, so keep the
+  # address off the screen and say the mode was not understood.
+  *) account_marker="?mode"; account_mode="off" ;;
+esac
 if [ "$account_mode" != "off" ]; then
-  account_raw=$(jq -r '.oauthAccount.emailAddress // empty' \
-    "${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json" 2>/dev/null)
+  # "off" is handled here rather than in format_account: skipping the read keeps
+  # the address out of the process entirely.
+  if ! account_raw=$(jq -r '.oauthAccount.emailAddress // empty' \
+    "${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json" 2>/dev/null); then
+    # The config file is missing, unreadable, or not valid JSON. Say so instead
+    # of dropping the segment, which would look identical to "off" and to an
+    # API-key login that has no account to show. The statusline hides stderr and
+    # blanks the whole line on a non-zero exit, so the report has to go inline.
+    # Run `claude --debug` for the underlying error.
+    account_marker="?"
+  fi
 fi
 
 # $1=address, $2=mode → formatted address on stdout (empty if nothing to show)
@@ -72,9 +96,10 @@ format_account() {
       if [ -n "$domain" ]; then out="@${domain}"; fi
       ;;
     *)
-      # masked: keep the first character of the local part only.
-      # A single-character local part is masked whole, and the fixed-width
-      # "***" never reveals the original length.
+      # masked: keep the address off shared screens, screenshots, and recordings
+      # while still telling two logins apart. Only the first character of the
+      # local part survives, the mask is fixed-width so the original length
+      # cannot be read back, and a single-character local part is masked whole.
       if [ "${#local_part}" -le 1 ]; then
         out="***"
       else
@@ -87,6 +112,7 @@ format_account() {
 }
 
 account=$(format_account "$account_raw" "$account_mode")
+if [ -n "$account_marker" ]; then account="$account_marker"; fi
 
 # ANSI colors
 red='\033[31m'
