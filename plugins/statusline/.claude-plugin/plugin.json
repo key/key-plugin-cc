@@ -1,7 +1,7 @@
 {
   "name": "statusline",
   "description": "Two-line statusline showing env, host, branch, worktree, masked account, model, context %, and rate-limit usage",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "Mitsukuni Sato"
   },

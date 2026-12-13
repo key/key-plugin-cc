@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/key/key-plugin-cc/compare/statusline-v0.5.0...statusline-v0.5.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **statusline:** worktree の誤検知と、アカウントを出せない理由の無言化を直す ([#65](https://github.com/key/key-plugin-cc/issues/65)) ([0e62016](https://github.com/key/key-plugin-cc/commit/0e620169cd801d410d510712978cff0ddde63ea4))
+
 ## [0.5.0](https://github.com/key/key-plugin-cc/compare/statusline-v0.4.0...statusline-v0.5.0) (2026-12-07)
 
 
