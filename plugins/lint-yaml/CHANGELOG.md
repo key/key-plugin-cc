@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/key/key-plugin-cc/compare/lint-yaml-v0.1.3...lint-yaml-v0.1.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* **lint-yaml:** 非推奨になった ryl &lt;file&gt; をやめ ryl check を使う ([#67](https://github.com/key/key-plugin-cc/issues/67)) ([1b26e03](https://github.com/key/key-plugin-cc/commit/1b26e0313053bc2fea5b5310f217b69479762e6b))
+
 ## [0.1.3](https://github.com/key/claude-code-plugins/compare/lint-yaml-v0.1.2...lint-yaml-v0.1.3) (2026-06-18)
 
 
