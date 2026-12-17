@@ -30,11 +30,11 @@ report_failure() {
 
 # 優先順位 ryl > yamllint の capability fallback。
 # ryl が「動けた」(0=clean / 1=指摘) ならその結果を使う。
-# ryl が exit 2（設定不足等で実行不能）なら yamllint へフォールバックする。
+# ryl が exit 2（設定不足や check を持たない旧版で実行不能）なら yamllint へフォールバックする。
 # こうすると ryl を入れただけの未設定プロジェクトでも、従来の yamllint より
 # lint が劣化しない（exit 2 のセットアップエラーで誤ってブロックしない）。
 if command -v ryl >/dev/null 2>&1; then
-  output=$(ryl "$FILE" 2>&1)
+  output=$(ryl check "$FILE" 2>&1)
   case $? in
     0) exit 0 ;;
     1) report_failure "$output" ;;
@@ -50,7 +50,7 @@ fi
 # どちらも使えなかった。
 if command -v ryl >/dev/null 2>&1; then
   [[ "$ON_MISSING" == "warn" ]] && \
-    echo "[$PLUGIN_NAME] ryl が設定不足で実行できず yamllint も無いため skip しました（.yamllint か .ryl.toml が必要）" >&2
+    echo "[$PLUGIN_NAME] ryl を実行できず yamllint も無いため skip しました（.ryl.toml か .yamllint と、ryl check に対応した版が必要）" >&2
 else
   [[ "$ON_MISSING" == "warn" ]] && echo "[$PLUGIN_NAME] ryl / yamllint が見つからないため skip しました" >&2
 fi
